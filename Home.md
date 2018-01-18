@@ -5,6 +5,7 @@ git clone https://github.com/liuqun/tpm2-pk11
 cd tpm2-pk11
 snapcraft
 snap try --devmode --dangerous
+snap list
 ```
 
 # Install tpm2-tss/abrmd by hand
@@ -25,7 +26,8 @@ cp prime/lib/libtpm2-pk11.so ~
 # Test ssh login to your local host
 ```
 mkdir -p ~/.tpm2
-cp config ~/.tpm2
+cp config.sample ~/.tpm2/config
+
 ssh-keygen -D libtpm2-pk11.so >> ~/.ssh/authorized_keys
 ssh -I ~/libtpm2-pk11.so localhost
 ```
