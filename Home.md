@@ -41,9 +41,9 @@ WantedBy=multi-user.target
 
 ---
 **Why**:
-- `ExecStart=/usr/local/sbin/tpm2-abrmd -t device -d /dev/tpm0 --allow-root`:<br/>
+- `ExecStart=/usr/local/sbin/tpm2-abrmd -t device -d /dev/tpm0 --allow-root`<br/>
   Configure whether we are using a hardware chip or a software simulator.
-- `User=root`:<br/>
+- `User=root`<br/>
   Configure whether the daemon should be run as root administrator, or you must create a user called "tss".
 
 # Copy libtpm2-pk11.so to anywhere
