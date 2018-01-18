@@ -13,7 +13,7 @@ snap list
 # Copy libsapi*.so libtcti-*.so libmarsh.so
 sudo cp prime/lib/lib* /usr/local/lib
 # Copy and configure tpm2-abrmd daemon service
-sudo cp prime/sbin/tpm2-abrmd /usr/local/sbin/ && sudo ln -s /usr/local/sbin/tpm2-abrmd /usr/sbin/tpm2-abrmd
+sudo cp prime/sbin/tpm2-abrmd /usr/local/sbin/
 sudo cp prime/etc/dbus-1/system.d/tpm2-abrmd.conf /etc/dbus-1/system.d/tpm2-abrmd.conf
 sudo cp prime/lib/systemd/system/tpm2-abrmd.service /lib/systemd/system/tpm2-abrmd.service
 sudo ln -s /lib/systemd/system/tpm2-abrmd.service /etc/systemd/system/multi-user.target.wants/tpm2-abrmd.service
