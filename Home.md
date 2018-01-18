@@ -14,9 +14,37 @@ snap list
 sudo cp prime/lib/lib* /usr/local/lib
 # Copy and configure tpm2-abrmd daemon service
 sudo cp prime/sbin/tpm2-abrmd /usr/local/sbin/ && sudo ln -s /usr/local/sbin/tpm2-abrmd /usr/sbin/tpm2-abrmd
+sudo cp prime/etc/dbus-1/system.d/tpm2-abrmd.conf /etc/dbus-1/system.d/tpm2-abrmd.conf
 sudo cp prime/lib/systemd/system/tpm2-abrmd.service /lib/systemd/system/tpm2-abrmd.service
 sudo ln -s /lib/systemd/system/tpm2-abrmd.service /etc/systemd/system/multi-user.target.wants/tpm2-abrmd.service
 ```
+
+# Edit tpm2-abrmd.service as the following sample code
+
+
+```
+Description=TPM2 Access Broker and Resource Management Daemon
+
+[Service]
+Type=dbus
+Restart=always
+RestartSec=5
+EnvironmentFile=-/etc/default/tpm2-abrmd
+BusName=com.intel.tss2.Tabrmd
+StandardOutput=syslog
+ExecStart=/usr/local/sbin/tpm2-abrmd -t device -d /dev/tpm0 --allow-root
+User=root
+
+[Install]
+WantedBy=multi-user.target
+```
+
+---
+**Why**:
+- `ExecStart=/usr/local/sbin/tpm2-abrmd -t device -d /dev/tpm0 --allow-root`:<br/>
+  Configure whether we are using a hardware chip or a software simulator.
+- `User=root`:<br/>
+  Configure whether the daemon should be run as root administrator, or you must create a user called "tss".
 
 # Copy libtpm2-pk11.so to anywhere
 ```
