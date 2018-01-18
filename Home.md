@@ -4,7 +4,7 @@ sudo apt-get install -y snapcraft
 git clone https://github.com/liuqun/tpm2-pk11
 cd tpm2-pk11
 snapcraft
-snap try --devmode --dangerous
+snap try --devmode
 snap list
 ```
 
