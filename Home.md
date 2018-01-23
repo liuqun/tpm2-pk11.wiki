@@ -47,9 +47,11 @@ WantedBy=multi-user.target
   Configure whether the daemon should be run as root administrator, or you must create a user called "tss".<br/>
   See the example from: [https://github.com/intel/tpm2-abrmd/blob/master/INSTALL.md](https://github.com/intel/tpm2-abrmd/blob/master/INSTALL.md#system-user--group)<br/>
   `sudo useradd --system --user-group tss`
-# Copy libtpm2-pk11.so to anywhere
+# Install libtpm2-pk11.so
+Copy libtpm2-pk11.so to one of the standard lib path: "/lib", "/usr/lib" or "/usr/local/lib"
 ```
-cp prime/lib/libtpm2-pk11.so ~
+sudo cp prime/lib/libtpm2-pk11.so /usr/local/lib
+sudo ldconfig
 ```
 
 # Test ssh login to your local host
@@ -65,5 +67,5 @@ tpm2_evictcontrol -A o -c obj.ctx -S 0x81010010
 rm key.name *.ctx
 
 ssh-keygen -D libtpm2-pk11.so >> ~/.ssh/authorized_keys
-ssh -I ~/libtpm2-pk11.so localhost
+ssh -I libtpm2-pk11.so localhost
 ```
