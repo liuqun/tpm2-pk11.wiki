@@ -44,8 +44,9 @@ WantedBy=multi-user.target
 - `ExecStart=/usr/local/sbin/tpm2-abrmd -t device -d /dev/tpm0 --allow-root`<br/>
   Configure whether we are using a hardware chip or a software simulator.
 - `User=root`<br/>
-  Configure whether the daemon should be run as root administrator, or you must create a user called "tss".
-
+  Configure whether the daemon should be run as root administrator, or you must create a user called "tss".<br/>
+  See the example from: [https://github.com/intel/tpm2-abrmd/blob/master/INSTALL.md](https://github.com/intel/tpm2-abrmd/blob/master/INSTALL.md#system-user--group)<br/>
+  `sudo useradd --system --user-group tss`
 # Copy libtpm2-pk11.so to anywhere
 ```
 cp prime/lib/libtpm2-pk11.so ~
