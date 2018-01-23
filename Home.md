@@ -57,7 +57,7 @@ cp prime/lib/libtpm2-pk11.so ~
 mkdir -p ~/.tpm2
 cp config.sample ~/.tpm2/config
 
-sudo cp sudo cp prime/sbin/tpm2_* /usr/local/sbin/
+sudo cp sudo cp prime/bin/tpm2_* /usr/local/bin/
 tpm2_createprimary -A e -g 0x000b -G 0x0001 -C po.ctx
 tpm2_create -c po.ctx -g 0x000b -G 0x0001 -o key.pub -O key.priv
 tpm2_load -c po.ctx -u key.pub -r key.priv -n key.name -C obj.ctx
