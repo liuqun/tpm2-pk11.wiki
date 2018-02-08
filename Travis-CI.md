@@ -6,4 +6,4 @@
 
 2. Build status for branch liuqun/legacy:
 
-[![legacy branch](https://travis-ci.org/liuqun/tpm2-pk11.svg?branch=legacy)](https://travis-ci.org/liuqun/tpm2-pk11)
+[![backported legacy branch](https://travis-ci.org/liuqun/tpm2-pk11.svg?branch=backport)](https://travis-ci.org/liuqun/tpm2-pk11)
