@@ -11,7 +11,7 @@ snap list
 # Install tpm2-tss/abrmd by hand
 ```
 # Copy libsapi*.so libtcti-*.so libmarsh.so
-sudo cp prime/lib/lib* /usr/local/lib
+sudo cp -d prime/lib/lib* /usr/local/lib
 # Copy and configure tpm2-abrmd daemon service
 sudo cp prime/sbin/tpm2-abrmd /usr/local/sbin/
 sudo cp prime/etc/dbus-1/system.d/tpm2-abrmd.conf /etc/dbus-1/system.d/tpm2-abrmd.conf
